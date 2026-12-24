@@ -1,0 +1,35 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import Masthead from '../components/Masthead.astro';
+import Works from '../components/Works.astro';
+import { getNotes, isoDate } from '../lib/content';
+
+const notes = await getNotes();
+const posts = notes.filter((note) => !note.isWork);
+const works = notes.filter((note) => note.isWork);
+---
+<Base>
+  <Masthead />
+  <main class="home">
+    <h1 class="sr-only">Tavric 的文章</h1>
+    <ul class="posts">
+      {posts.map((post, i) => (
+        <li>
+          <a href={`/${post.slug}/`}>
+            {i === 0 && post.entry.data.cover && (
+              <Image src={post.entry.data.cover} alt="" width={1520} sizes="(max-width: 800px) 100vw, 760px" widths={[760, 1520]} loading="eager" />
+            )}
+            <h2>{post.title}</h2>
+            {post.excerpt && <p>{post.excerpt}</p>}
+            <time datetime={isoDate(post.entry.data.date)}>{isoDate(post.entry.data.date)}{post.entry.data.draft && '，草稿'}</time>
+          </a>
+        </li>
+      ))}
+    </ul>
+    <section>
+      <h2>作品</h2>
+      <Works works={works} />
+    </section>
+  </main>
+</Base>

@@ -1,0 +1,14 @@
+---
+const here = Astro.url.pathname;
+---
+<header class="masthead">
+  <a class="name" href="/">Tavric</a>
+  <nav aria-label="網站">
+    <a href="/" aria-current={here === '/' ? 'page' : undefined}>文章</a>
+    <a href="/works/" aria-current={here.startsWith('/works') ? 'page' : undefined}>作品</a>
+    <a href="https://github.com/tavricccc">GitHub</a>
+    <button type="button" data-search aria-label="搜尋" title="搜尋（Ctrl+K）">
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>
+    </button>
+  </nav>
+</header>

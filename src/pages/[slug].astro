@@ -1,0 +1,47 @@
+---
+import { Image } from 'astro:assets';
+import { render } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import Masthead from '../components/Masthead.astro';
+import { getNotes, isoDate, type Note } from '../lib/content';
+
+export async function getStaticPaths() {
+  return (await getNotes()).map((note) => ({ params: { slug: note.slug }, props: { note } }));
+}
+const { note } = Astro.props as { note: Note };
+const { Content, headings } = await render(note.entry);
+const { date, updated, links, icon } = note.entry.data;
+const toc = headings.filter((heading) => heading.depth === 2 && heading.slug !== 'footnote-label');
+---
+<Base title={note.title} description={note.excerpt.slice(0, 160)} article>
+  <Masthead />
+  <main class="page">
+    <header>
+      {icon && <Image src={icon} alt="" width={72} height={72} densities={icon.format === 'svg' ? undefined : [1, 2]} />}
+      <h1>{note.title}</h1>
+      <p>
+        <time datetime={isoDate(date)}>{isoDate(date)}</time>
+        {updated && <span>更新於 <time datetime={isoDate(updated)}>{isoDate(updated)}</time></span>}
+        {Object.entries(links).map(([label, href]) => <a href={href}>{label}</a>)}
+      </p>
+    </header>
+    {toc.length > 2 && (
+      <nav class="toc" aria-label="目錄">
+        <ol>{toc.map((heading) => <li><a href={`#${heading.slug}`}>{heading.text}</a></li>)}</ol>
+      </nav>
+    )}
+    <article class="prose">
+      <Content />
+      {note.linkedFrom.length > 0 && (
+        <section class="linked">
+          <h2>提到這篇的文章</h2>
+          <ul>{note.linkedFrom.map((from) => <li><a href={`/${from.slug}/`}>{from.title}</a></li>)}</ul>
+        </section>
+      )}
+    </article>
+  </main>
+  <dialog id="zoom" aria-label="放大圖片"></dialog>
+</Base>
+<script>
+  import '../lib/reading';
+</script>

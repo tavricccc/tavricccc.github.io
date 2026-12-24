@@ -1,0 +1,33 @@
+{
+  "name": "tavricccc.github.io",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "dev": "node scripts/dev.mjs",
+    "sync": "node scripts/sync.mjs",
+    "publish": "node scripts/publish.mjs",
+    "build": "astro build",
+    "preview": "astro preview",
+    "test": "node --test tests/*.test.mjs"
+  },
+  "dependencies": {
+    "@astrojs/markdown-remark": "^7.4.0",
+    "@astrojs/rss": "^4.0.20",
+    "@astrojs/sitemap": "^3.7.8",
+    "astro": "^7.5.3",
+    "gemoji": "^8.1.0",
+    "github-slugger": "^2.0.0",
+    "katex": "^0.16.47",
+    "mermaid": "^13.0.0",
+    "rehype-katex": "^7.0.1",
+    "remark-cjk-friendly": "^2.3.6",
+    "remark-gfm": "^4.0.1",
+    "remark-math": "^6.0.0",
+    "sharp": "^0.35.6",
+    "unist-util-visit": "^5.2.0",
+    "yaml": "^2.9.1"
+  }
+}
