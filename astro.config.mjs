@@ -1,148 +1,28 @@
-// @ts-check
-
-/*
- * Astro runtime configuration:
- * - Uses one codebase for both GitHub Pages (repo subpath) and Cloudflare Pages (root path).
- * - Keeps asset/link behavior deterministic by deriving `site` + `base` from build environment.
- */
-import mdx from '@astrojs/mdx';
-import sitemap from '@astrojs/sitemap';
 import { defineConfig } from 'astro/config';
+import { unified } from '@astrojs/markdown-remark';
+import sitemap from '@astrojs/sitemap';
+import { markdown } from './src/lib/markdown.mjs';
 
-import tailwindcss from '@tailwindcss/vite';
-
-/*
- * Minimal GitHub-style alert parser for markdown blockquotes.
- * Supports:
- * > [!NOTE]
- * > [!TIP]
- * > [!IMPORTANT]
- * > [!WARNING]
- * > [!CAUTION]
- */
-function remarkGitHubAlertFallback() {
-	const ALERT_TYPES = new Set(['note', 'tip', 'important', 'warning', 'caution']);
-
-	return (tree) => {
-		const visit = (node) => {
-			if (!node || typeof node !== 'object') return;
-
-			if (node.type === 'blockquote' && Array.isArray(node.children) && node.children.length > 0) {
-				const first = node.children[0];
-				if (first?.type === 'paragraph' && Array.isArray(first.children) && first.children.length > 0) {
-					const firstChild = first.children[0];
-					if (firstChild?.type === 'text') {
-						const match = firstChild.value.match(/^\[!(NOTE|TIP|IMPORTANT|WARNING|CAUTION)\]\s*/i);
-						if (match) {
-							const rawType = match[1].toLowerCase();
-							if (ALERT_TYPES.has(rawType)) {
-								firstChild.value = firstChild.value.replace(match[0], '');
-								if (!firstChild.value.length) {
-									first.children.shift();
-								}
-
-								node.data ??= {};
-								node.data.hName = 'blockquote';
-								node.data.hProperties = {
-									className: ['markdown-alert', `markdown-alert-${rawType}`],
-								};
-
-								const titleNode = {
-									type: 'paragraph',
-									data: {
-										hName: 'p',
-										hProperties: { className: ['markdown-alert-title'] },
-									},
-									children: [{ type: 'text', value: rawType }],
-								};
-
-								if (first.children.length === 0) {
-									node.children.shift();
-								}
-
-								node.children.unshift(titleNode);
-							}
-						}
-					}
-				}
-			}
-
-			if (Array.isArray(node.children)) {
-				for (const child of node.children) visit(child);
-			}
-		};
-
-		visit(tree);
-	};
+/** Visuals run in frames without an origin; GitHub Pages lets those load fonts, the dev server does not. */
+function openFonts(server) {
+  const handle = (request, response, next) => {
+    if (request.url.startsWith('/fonts/')) {
+      delete request.headers['sec-fetch-site'];
+      response.setHeader('Access-Control-Allow-Origin', '*');
+    }
+    next();
+  };
+  // Astro puts its own check at the front once the server is set up, so this goes in after that.
+  return () => server.middlewares.stack.unshift({ route: '', handle });
 }
 
-const runtimeBase = '/';
-const runtimeSite = 'https://tavricccc.github.io';
-
-/*
- * Rewrites markdown `<img src="/image/...">` to include the active base path.
- * This prevents broken images when the same markdown is built for different hosts.
- */
-function rehypePrefixPublicImageBase(basePath) {
-	return () => {
-		return (tree) => {
-			const walk = (node) => {
-				if (!node || typeof node !== 'object') return;
-
-				if (
-					node.type === 'element' &&
-					node.tagName === 'img' &&
-					node.properties &&
-					typeof node.properties.src === 'string'
-				) {
-					const src = node.properties.src;
-					if (src.startsWith('/image/')) {
-						node.properties.src = `${basePath}${src.slice(1)}`;
-					}
-				}
-
-				if (Array.isArray(node.children)) {
-					for (const child of node.children) walk(child);
-				}
-			};
-
-			walk(tree);
-		};
-	};
-}
-
-// https://astro.build/config
 export default defineConfig({
-	site: runtimeSite,
-	base: runtimeBase,
-	trailingSlash: 'always',
-	output: 'static',
-	integrations: [
-		mdx(),
-		sitemap({
-			filter: (page) => {
-				const pathname = new URL(page).pathname;
-				if (pathname === '/admin/' || pathname === '/important/') {
-					return false;
-				}
-				return !/^\/blog\/page\/\d+\/$/.test(pathname);
-			},
-		}),
-	],
-	markdown: {
-		// Keep markdown image URLs deployment-agnostic.
-		remarkPlugins: [remarkGitHubAlertFallback],
-		rehypePlugins: [rehypePrefixPublicImageBase(runtimeBase)],
-		syntaxHighlight: 'shiki',
-		shikiConfig: {
-			themes: {
-				light: 'github-light',
-				dark: 'github-dark',
-			},
-			wrap: false,
-		},
-	},
-	vite: {
-		plugins: [tailwindcss()],
-	},
+  site: 'https://tavricccc.github.io',
+  integrations: [sitemap()],
+  vite: { plugins: [{ name: 'open-fonts', enforce: 'post', configureServer: openFonts }] },
+  markdown: {
+    syntaxHighlight: { type: 'shiki', excludeLangs: ['mermaid', 'math'] },
+    shikiConfig: { themes: { light: 'github-light', dark: 'github-dark' }, defaultColor: false },
+    processor: unified(markdown),
+  },
 });

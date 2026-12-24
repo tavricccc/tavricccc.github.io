@@ -1,15 +1,16 @@
+import rss from '@astrojs/rss';
 import type { APIContext } from 'astro';
-import { SITE_TITLE, SITE_DESCRIPTION } from '../consts';
-import { getAllPosts, generateRssFeed } from '../utils/rss';
+import { getNotes } from '../lib/content';
 
-export async function GET(context: APIContext) {
-	const posts = await getAllPosts();
-
-	return generateRssFeed({
-		posts,
-		title: SITE_TITLE,
-		description: SITE_DESCRIPTION,
-		feedUrl: '/rss.xml',
-		site: context.site,
-	});
-}
+export const GET = async (context: APIContext) =>
+  rss({
+    title: 'Tavric',
+    description: 'Tavric 寫的文章和做的軟體。',
+    site: context.site!,
+    items: (await getNotes()).map((note) => ({
+      title: note.title,
+      link: `/${note.slug}/`,
+      pubDate: note.entry.data.date,
+      description: note.excerpt,
+    })),
+  });

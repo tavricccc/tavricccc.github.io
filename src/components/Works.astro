@@ -1,0 +1,16 @@
+---
+import { Image } from 'astro:assets';
+import type { Note } from '../lib/content';
+
+interface Props { works: Note[] }
+---
+<ul class="works">
+  {Astro.props.works.map((work) => (
+    <li>
+      <a href={`/${work.slug}/`}>
+        {work.entry.data.icon && <Image src={work.entry.data.icon} alt="" width={52} height={52} densities={work.entry.data.icon.format === 'svg' ? undefined : [1, 2]} />}
+        <span><strong>{work.title}</strong>{work.excerpt}</span>
+      </a>
+    </li>
+  ))}
+</ul>

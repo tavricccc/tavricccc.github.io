@@ -1,0 +1,15 @@
+---
+import Base from '../layouts/Base.astro';
+import Masthead from '../components/Masthead.astro';
+import Works from '../components/Works.astro';
+import { getNotes } from '../lib/content';
+
+const works = (await getNotes()).filter((note) => note.isWork);
+---
+<Base title="作品" description="Tavric 做的軟體。">
+  <Masthead />
+  <main class="home">
+    <h1>作品</h1>
+    <Works works={works} />
+  </main>
+</Base>
