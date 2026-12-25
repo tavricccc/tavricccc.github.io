@@ -1,8 +1,11 @@
 ---
+import { Image } from 'astro:assets';
+import avatar from '../assets/avatar.png';
+
 const here = Astro.url.pathname;
 ---
 <header class="masthead">
-  <a class="name" href="/">Tavric</a>
+  <a class="name" href="/"><Image src={avatar} alt="" width={44} height={44} densities={[1, 2, 3]} loading="eager" />Tavric</a>
   <nav aria-label="網站">
     <a href="/" aria-current={here === '/' ? 'page' : undefined}>文章</a>
     <a href="/works/" aria-current={here.startsWith('/works') ? 'page' : undefined}>作品</a>

@@ -54,7 +54,8 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .masthead, .home, .page { width: 100%; max-width: 808px; margin-inline: auto; padding-inline: 24px; }
 .masthead, .home { max-width: 1088px; }
 .masthead { display: flex; align-items: center; justify-content: space-between; padding-block: 24px; }
-.masthead .name { font-size: 21px; font-weight: 700; letter-spacing: -0.01em; text-decoration: none; }
+.masthead .name img { width: 44px; height: 44px; border-radius: 50%; }
+.masthead .name { display: flex; align-items: center; gap: 12px; font-size: 21px; font-weight: 700; letter-spacing: -0.01em; text-decoration: none; }
 .masthead nav { display: flex; align-items: center; gap: 24px; font-size: 15px; }
 .masthead nav > * { padding-block: 8px; color: var(--soft); text-decoration: none; }
 .masthead nav [aria-current] { color: var(--ink); font-weight: 600; }
@@ -204,6 +205,8 @@ dialog::backdrop { background: rgb(0 0 0 / 0.55); }
   .masthead, .home, .page { padding-inline: 20px; }
   .masthead { padding-block: 14px; }
   .masthead nav { gap: 18px; }
+  .masthead .name { gap: 10px; }
+  .masthead .name img { width: 36px; height: 36px; }
   .home, .page { padding-top: 14px; }
   .posts li:first-child h2 { font-size: 27px; }
   .home section { margin-top: 64px; }
