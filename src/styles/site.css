@@ -8,7 +8,7 @@
   --faint: #98a1b0;
   --accent: #2b5fd9;
   --accent-wash: #e6eefd;
-  --marker: #ffe66b;
+  --marker: #fff0a3;
   --good: #14794a;
   --special: #7442c8;
   --warn: #9a5b00;
@@ -30,7 +30,7 @@
     --faint: #6d7483;
     --accent: #8db1ff;
     --accent-wash: #22304d;
-    --marker: #6b5a12;
+    --marker: #574a17;
     --good: #6cce9b;
     --special: #c3a2ff;
     --warn: #eab559;
@@ -98,7 +98,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .prose :is(h1, h2, h3, h4) + * { margin-top: 0.6em; }
 .prose a { color: var(--accent); text-decoration: underline 1px color-mix(in srgb, currentColor 40%, transparent); text-underline-offset: 0.22em; }
 .prose strong { font-weight: 600; }
-.prose mark, dialog mark { color: inherit; background: linear-gradient(transparent 12%, var(--marker) 12% 92%, transparent 92%); padding: 0 0.12em; }
+.prose mark, dialog mark { color: inherit; background: var(--marker); border-radius: 0.3em; margin: 0 0.04em; padding: 0.08em 0.22em; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
 .prose :is(ul, ol) { padding-left: 1.5em; }
 .prose li + li, .prose li > :is(ul, ol) { margin-top: 0.3em; }
 .prose li > * + :is(p, pre, blockquote, .code, .scroll) { margin-top: 0.7em; }
