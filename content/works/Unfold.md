@@ -1,7 +1,6 @@
 ---
 date: 2026-11-27
 icon: ./assets/unfold.png
-color: '#eab13c'
 description: 問一個問題，它一步一步展開成一堂課。
 links:
   下載: https://github.com/tavricccc/unfold/releases/latest

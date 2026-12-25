@@ -8,10 +8,8 @@ interface Props { works: Note[] }
   {Astro.props.works.map((work) => (
     <li>
       <a href={`/${work.slug}/`}>
-        <span class="tile" style={work.entry.data.color && `--tint: ${work.entry.data.color}`}>
-          {work.entry.data.icon && <Image src={work.entry.data.icon} alt="" width={80} height={80} densities={work.entry.data.icon.format === 'svg' ? undefined : [1, 2]} />}
-        </span>
-        <span class="about"><strong>{work.title}</strong>{work.excerpt}</span>
+        {work.entry.data.icon && <Image src={work.entry.data.icon} alt="" width={60} height={60} densities={work.entry.data.icon.format === 'svg' ? undefined : [1, 2]} />}
+        <span><strong>{work.title}</strong>{work.excerpt}</span>
       </a>
     </li>
   ))}

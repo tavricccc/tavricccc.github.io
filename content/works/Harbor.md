@@ -1,7 +1,6 @@
 ---
 date: 2026-09-30
 icon: ./assets/harbor.png
-color: '#1fa3a0'
 description: Windows 原生的下載管理員。
 links:
   下載: https://github.com/tavricccc/harbor/releases

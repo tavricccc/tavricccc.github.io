@@ -14,7 +14,6 @@ export const collections = {
       draft: z.boolean().default(false),
       cover: image().optional(),
       icon: image().optional(),
-      color: z.string().regex(/^#[0-9a-f]{6}$/i, '要寫成 #3b74e0 這種六碼色碼').optional(),
       links: z.record(z.string(), z.string()).default({}),
     }),
   }),

@@ -10,13 +10,13 @@ export async function getStaticPaths() {
 }
 const { note } = Astro.props as { note: Note };
 const { Content, headings } = await render(note.entry);
-const { date, updated, links, icon, color } = note.entry.data;
+const { date, updated, links, icon } = note.entry.data;
 const toc = headings.filter((heading) => heading.depth === 2 && heading.slug !== 'footnote-label');
 ---
 <Base title={note.title} description={note.excerpt.slice(0, 160)} article>
   <Masthead />
   <main class="page">
-    <header class:list={{ tinted: color }} style={color && `--tint: ${color}`}>
+    <header>
       {icon && <Image src={icon} alt="" width={72} height={72} densities={icon.format === 'svg' ? undefined : [1, 2]} />}
       <h1>{note.title}</h1>
       <p>

@@ -1,7 +1,6 @@
 ---
 date: 2026-12-19
 icon: ./assets/rusttree.png
-color: '#3b74e0'
 description: 看清楚是什麼塞滿了硬碟，然後清掉它。
 links:
   下載: https://github.com/tavricccc/RustTree/releases/latest
