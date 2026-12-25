@@ -1,6 +1,7 @@
 ---
 date: 2026-12-15
 icon: ./assets/wren.png
+color: '#7b6be0'
 description: 看清楚電腦和 coding agent 正在做什麼。
 links:
   下載: https://github.com/tavricccc/wren/releases/latest

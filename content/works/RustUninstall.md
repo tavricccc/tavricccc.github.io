@@ -1,6 +1,7 @@
 ---
 date: 2026-12-19
 icon: ./assets/rustuninstall.png
+color: '#e2694f'
 description: 移除 Windows 程式，連同殘留一起清掉。
 links:
   下載: https://github.com/tavricccc/RustUninstall/releases/latest

@@ -1,6 +1,7 @@
 ---
 date: 2026-05-03
 icon: ./assets/lexiro.png
+color: '#7fae3a'
 description: 整理自己的英文單字，然後練到記住。
 links:
   原始碼: https://github.com/tavricccc/lexiro

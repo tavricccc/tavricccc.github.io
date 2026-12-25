@@ -18,11 +18,13 @@ const works = notes.filter((note) => note.isWork);
         <li>
           <a href={`/${post.slug}/`}>
             {i === 0 && post.entry.data.cover && (
-              <Image src={post.entry.data.cover} alt="" width={1520} sizes="(max-width: 800px) 100vw, 760px" widths={[760, 1520]} loading="eager" />
+              <Image src={post.entry.data.cover} alt="" width={1280} sizes="(max-width: 860px) 100vw, 640px" widths={[640, 1280]} loading="eager" />
             )}
-            <h2>{post.title}</h2>
-            {post.excerpt && <p>{post.excerpt}</p>}
-            <time datetime={isoDate(post.entry.data.date)}>{isoDate(post.entry.data.date)}{post.entry.data.draft && '，草稿'}</time>
+            <div>
+              <h2>{post.title}</h2>
+              {post.excerpt && <p>{post.excerpt}</p>}
+              <time datetime={isoDate(post.entry.data.date)}>{isoDate(post.entry.data.date)}{post.entry.data.draft && '，草稿'}</time>
+            </div>
           </a>
         </li>
       ))}

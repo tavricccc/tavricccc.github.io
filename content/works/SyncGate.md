@@ -1,6 +1,7 @@
 ---
 date: 2026-11-28
 icon: ./assets/syncgate.png
+color: '#17a567'
 description: 只在你選的程式裡開 FreeSync。
 links:
   下載: https://github.com/tavricccc/SyncGate/releases/latest

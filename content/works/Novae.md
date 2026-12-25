@@ -1,6 +1,7 @@
 ---
 date: 2026-07-02
 icon: ./assets/novae.svg
+color: '#e58a35'
 description: 讓校園提案看得到走到哪一步。
 links:
   介紹: https://tavricccc.github.io/novae-website/

@@ -19,6 +19,7 @@ Tavric 的網站：<https://tavricccc.github.io/>
 | `description` | 首頁和搜尋結果用的一句話，不寫就取第一段 |
 | `slug` | 網址，例如 `my-note` |
 | `cover` | 封面圖，最新一篇會放在首頁最上面 |
+| `icon`、`color` | 作品用：圖示，和圖示後面的底色（例如 `'#3b74e0'`，要加引號） |
 | `links` | 頁面旁的連結，例如 `下載: https://…` |
 | `draft` | 打勾時只在預覽看得到 |
 
