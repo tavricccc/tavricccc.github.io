@@ -1,18 +1,18 @@
 :root {
   color-scheme: light dark;
-  --paper: #dce8f7;
-  --wash: #edf4fc;
-  --rule: #b9cae2;
-  --ink: #16203a;
-  --soft: #47546e;
-  --faint: #7888a3;
-  --accent: #1f50c4;
-  --accent-wash: #c6d9f5;
-  --marker: #ffe98a;
-  --good: #0f6b40;
-  --special: #6a37c0;
-  --warn: #855000;
-  --danger: #b92a24;
+  --paper: #ffffff;
+  --wash: #f3f5f9;
+  --rule: #e1e5ec;
+  --ink: #1b1f27;
+  --soft: #596273;
+  --faint: #98a1b0;
+  --accent: #2b5fd9;
+  --accent-wash: #e6eefd;
+  --marker: #fff0a3;
+  --good: #14794a;
+  --special: #7442c8;
+  --warn: #9a5b00;
+  --danger: #c8322b;
   --series-2: #e8a33d;
   --series-3: #2f9e7a;
   --series-4: #a06bd6;
@@ -22,15 +22,15 @@
 }
 @media (prefers-color-scheme: dark) {
   :root {
-    --paper: #14213a;
-    --wash: #1f2f4e;
-    --rule: #364a70;
-    --ink: #e8edf6;
-    --soft: #adb9d0;
-    --faint: #7788a6;
+    --paper: #16181c;
+    --wash: #202329;
+    --rule: #30343c;
+    --ink: #e8eaee;
+    --soft: #a4abb8;
+    --faint: #6d7483;
     --accent: #8db1ff;
-    --accent-wash: #29416f;
-    --marker: #665722;
+    --accent-wash: #22304d;
+    --marker: #574a17;
     --good: #6cce9b;
     --special: #c3a2ff;
     --warn: #eab559;
@@ -76,10 +76,10 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .posts li:first-child time { margin-top: 14px; }
 .home section { margin-top: 88px; }
 .home section > h2 { font-size: 26px; font-weight: 700; margin-bottom: 24px; }
-.works { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px 24px; margin-inline: -14px; }
-.works a { display: flex; align-items: center; gap: 16px; height: 100%; padding: 14px; border-radius: 12px; text-decoration: none; }
-.works img { flex: none; width: 60px; height: 60px; object-fit: contain; }
-.works span { font-size: 15px; line-height: 1.55; color: var(--soft); }
+.works { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 44px 28px; }
+.works a { display: block; text-decoration: none; }
+.works img { display: block; width: 72px; height: 72px; object-fit: contain; }
+.works span { display: block; margin-top: 14px; font-size: 15px; line-height: 1.6; color: var(--soft); }
 .works strong { display: block; font-size: 18px; font-weight: 650; color: var(--ink); }
 
 .page { position: relative; padding-block: 32px 120px; }
@@ -142,7 +142,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .mermaid[data-state='error'] { white-space: pre-wrap; background: var(--wash); padding: 18px 20px; }
 .mermaid svg { display: block; margin-inline: auto; height: auto; }
 
-.callout { --tone: var(--accent); background: var(--wash); border-radius: 10px; padding: 14px 20px; }
+.callout { --tone: var(--accent); background: color-mix(in srgb, var(--tone) 9%, var(--paper)); border-radius: 10px; padding: 14px 20px; }
 .callout-title { font-weight: 600; color: var(--tone); }
 .callout.tip { --tone: var(--good); }
 .callout.important { --tone: var(--special); }
@@ -191,13 +191,13 @@ dialog::backdrop { background: rgb(0 0 0 / 0.55); }
   .visual .steps button:hover:not(:disabled) { filter: brightness(0.95); }
 }
 .posts a:active h2, .masthead nav > :active, .toc a:active { color: var(--accent); }
-.works a:active, #search a:active, .code button:active { background: var(--accent-wash); }
+.works a:active strong { color: var(--accent); }
+#search a:active, .code button:active { background: var(--accent-wash); }
 .prose a:active { background: var(--accent-wash); }
 .visual .steps button:active:not(:disabled) { filter: brightness(0.86); }
 
 @media (max-width: 1280px) { .toc { display: none; } }
 @media (max-width: 860px) {
-  .works { grid-template-columns: 1fr 1fr; }
   .posts a:has(img) { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 640px) {
@@ -207,7 +207,10 @@ dialog::backdrop { background: rgb(0 0 0 / 0.55); }
   .home, .page { padding-top: 14px; }
   .posts li:first-child h2 { font-size: 27px; }
   .home section { margin-top: 64px; }
-  .works { grid-template-columns: 1fr; gap: 6px; }
+  .works { grid-template-columns: 1fr; gap: 24px; }
+  .works a { display: flex; align-items: center; gap: 18px; }
+  .works img { flex: none; width: 56px; height: 56px; }
+  .works span { margin-top: 0; }
   .page > header h1 { font-size: 29px; }
   .visual .steps { flex-wrap: wrap; }
   .visual .steps p { flex-basis: 100%; }
